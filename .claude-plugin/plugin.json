@@ -1,0 +1,5 @@
+{
+  "name": "running-coach",
+  "version": "0.1.0",
+  "description": "A running coach that plans from your own data: Garmin, exported files or just chat."
+}
