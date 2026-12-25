@@ -640,10 +640,12 @@ def valid_workout(x):
 
 def read_xml(f):
     import xml.etree.ElementTree as ET
+    from xml.parsers import expat
     raw = Path(f).read_bytes()
-    if b"<!DOCTYPE" in raw or b"<!ENTITY" in raw: die(f"{f}: files with a DOCTYPE are not accepted")
-    try: root = ET.fromstring(raw)
-    except ET.ParseError as e: die(f"{f}: not readable XML ({e})")
+    # the parser itself finds a DOCTYPE, whatever the encoding; it stops there, before any entity can expand
+    guard = expat.ParserCreate(); guard.StartDoctypeDeclHandler = lambda *_: die(f"{f}: files with a DOCTYPE are not accepted")
+    try: guard.Parse(raw, True); root = ET.fromstring(raw)
+    except (expat.ExpatError, ET.ParseError) as e: die(f"{f}: not readable XML ({e})")
     tag = lambda e: e.tag.rsplit("}", 1)[-1]; when = lambda s: dt.datetime.fromisoformat(s.strip().replace("Z", "+00:00")).astimezone()
     out = []
     if tag(root) == "gpx":

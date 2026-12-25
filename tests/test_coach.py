@@ -168,4 +168,13 @@ class Import(Case):
         with self.assertRaises(SystemExit): self.run_("import", f / "c.csv")
 
 
+    def test_doctype_is_refused_in_any_encoding(self):
+        bad = '<!DOCTYPE gpx [<!ENTITY a "x"><!ENTITY b "&a;&a;">]><gpx>&b;</gpx>'; f = Path(self.tmp.name) / "bad.gpx"
+        for enc in ("utf-8", "utf-16"):
+            f.write_bytes(f'<?xml version="1.0" encoding="{enc}"?>{bad}'.encode(enc))
+            with self.assertRaisesRegex(SystemExit, "DOCTYPE", msg=enc): c.read_xml(f)
+        f.write_text("<gpx><trk>")
+        with self.assertRaisesRegex(SystemExit, "not readable XML"): c.read_xml(f)
+
+
 if __name__ == "__main__": unittest.main()
