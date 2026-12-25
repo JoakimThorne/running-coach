@@ -1,0 +1,16 @@
+{
+  "name": "running-coach",
+  "owner": {
+    "name": "running-coach"
+  },
+  "metadata": {
+    "description": "A running coach for Claude Code"
+  },
+  "plugins": [
+    {
+      "name": "running-coach",
+      "source": "./",
+      "description": "Sets up and runs a personal running coach: weekly plans, 45 workouts, progress and race preparation."
+    }
+  ]
+}
