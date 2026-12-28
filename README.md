@@ -13,6 +13,12 @@ In Claude Code:
 /plugin install running-coach@running-coach
 ```
 
+Or install only the skill with the [skills CLI](https://skills.sh), which needs Node.js:
+
+```
+npx skills add JoakimThorne/running-coach
+```
+
 Then write something like *"Be my running coach"*. The first conversation is the setup. You need Python 3.11 or later.
 
 ## How do you want to give it your data?
@@ -50,3 +56,7 @@ python3 -m unittest discover tests
 ```
 
 The tests simulate months of training for eleven different runners and check the limits every week. The workouts are in [workouts.json](skills/running-coach/workouts.json).
+
+## License
+
+[MIT](LICENSE)
