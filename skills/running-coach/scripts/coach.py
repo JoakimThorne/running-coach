@@ -4,7 +4,7 @@
   coach.py init                          create the data folder and a profile to fill in
   coach.py check                         validate the profile and the log
   coach.py add --date D --km 8 --min 50  log one run (--hr --rpe --workout --note --work-pace --work-hr)
-  coach.py day --rhr 48 --sleep 7.5 --fatigue 2      log how the day feels (all optional)
+  coach.py day --rhr 55 --sleep 7.5 --fatigue 2      log how the day feels (all optional)
   coach.py import FILE [...]             GPX, TCX, or any CSV with column options
   coach.py status                        where things stand; run this before saying anything
   coach.py plan [--week D] [--days tue,sat]          PROPOSAL for one week, saves no plan

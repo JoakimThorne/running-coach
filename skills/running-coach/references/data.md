@@ -14,9 +14,9 @@ coach.py add --date 2027-01-06 --km 8 --min 50:00 --rpe 3 --note "windy"
 - `--rpe` is effort from 1 to 10. Ask for it: without a watch it is the best signal there is.
 - `--hr` is the average heart rate, if they have it.
 - `--workout ID` when it was a certain session, or `race` for a race. Run/walk is `run-walk-1` to `run-walk-7`.
-- **Benchmark sessions** (`threshold-6x4`, `vo2-4x4`): also ask for average pace and heart rate in the intervals, and give `--work-pace 4:50 --work-hr 165`. That is how progress is measured.
+- **Benchmark sessions** (`threshold-6x4`, `vo2-4x4`): also ask for average pace and heart rate in the intervals, and give `--work-pace 5:30 --work-hr 150`. That is how progress is measured.
 
-How the body feels, on the morning of a hard session: `day --fatigue 2` (1 fresh, 5 worn out), with `--rhr 48` and `--sleep 7.5` if they know.
+How the body feels, on the morning of a hard session: `day --fatigue 2` (1 fresh, 5 worn out), with `--rhr 55` and `--sleep 7.5` if they know.
 
 After a race or a test, update `race_result` in the profile. All paces follow from it.
 
