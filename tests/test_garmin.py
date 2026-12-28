@@ -9,7 +9,7 @@ class Fake:
         return [{"activityId": 1, "startTimeLocal": "2027-01-02 09:00:00", "distance": 9000.0, "duration": 3000.0, "averageHR": 158.0, "activityName": "Town - Threshold 6 x 4 min"},
                 {"activityId": 2, "startTimeLocal": "2027-01-03 09:00:00", "distance": 2500.0, "duration": 1500.0, "activityName": "Running"}]
     def get_activity_splits(self, i): return {"lapDTOs": [{"intensityType": "WARMUP", "duration": 900}] + [{"intensityType": "INTERVAL", "duration": 240, "averageHR": h, "averageSpeed": 3.5} for h in (150, 160, 164)]}
-    def get_stats(self, d): return {"restingHeartRate": 48}
+    def get_stats(self, d): return {"restingHeartRate": 55}
     def get_sleep_data(self, d):
         if d == "2027-01-01": raise RuntimeError
         return {"dailySleepDTO": {"sleepTimeSeconds": 27000}}
